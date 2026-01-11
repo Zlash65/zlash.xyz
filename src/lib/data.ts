@@ -1,6 +1,42 @@
 import { Project } from "./types";
 
 export const projects: Project[] = [
+  // Published MCP Servers (Featured)
+  {
+    title: "PostgreSQL SSH MCP Server",
+    categories: ["Featured", "AI | ML", "DevOps"],
+    description:
+      "Published npm package for secure PostgreSQL access with built-in SSH tunneling (bastions), plus a remote-friendly Streamable HTTP transport.",
+    mediaType: "code",
+    mediaFormat: "remote",
+    link: "https://github.com/Zlash65/postgresql-ssh-mcp",
+    github: "https://github.com/Zlash65/postgresql-ssh-mcp",
+    thumbnail: "/assets/images/projects-postgresql-ssh-mcp.png",
+    tags: ["MCP", "TypeScript", "Node.js", "PostgreSQL", "SSH", "npm", "Claude", "ChatGPT"],
+  },
+  {
+    title: "Amazon Bedrock KB MCP",
+    categories: ["Featured", "AI | ML", "DevOps"],
+    description:
+      "Published PyPI package to query Amazon Bedrock Knowledge Bases with filtering, schema discovery, and reranking support.",
+    mediaType: "code",
+    mediaFormat: "remote",
+    link: "https://github.com/Zlash65/amazon-bedrock-knowledge-base-mcp",
+    github: "https://github.com/Zlash65/amazon-bedrock-knowledge-base-mcp",
+    thumbnail: "/assets/images/projects-bedrock-kb-mcp.png",
+    tags: ["MCP", "Python", "AWS Bedrock", "FastAPI", "PyPI", "FastMCP", "Claude", "ChatGPT"],
+  },
+  {
+    title: "PostgreSQL MCP Server with Built-in SSH Tunneling",
+    categories: ["Featured", "AI | ML", "DevOps"],
+    description:
+      "Blog post covering secure PostgreSQL MCP server implementation with SSH tunneling, Streamable HTTP transport, and production deployment guide.",
+    mediaType: "blog",
+    mediaFormat: "remote",
+    link: "https://dev.to/zlash65/postgresql-mcp-server-with-built-in-ssh-tunneling-2geb",
+    thumbnail: "/assets/images/projects-postgresql-ssh-mcp.png",
+    tags: ["MCP", "TypeScript", "Node.js", "PostgreSQL", "SSH", "DevOps"],
+  },
   {
     title: "Tumor Diagnosis",
     categories: ["Featured", "AI | ML"],
@@ -94,7 +130,7 @@ export const projects: Project[] = [
     thumbnail: "/assets/gifs/blogs-rag-bot-chroma.gif",
     tags: ["Gen-AI", "LLM", "Langchain", "Streamlit", "RAG", "ChromaDB"],
   },
-  {
+  /*{
     title: "RAG PDFBot V1 - Monolith",
     categories: ["Featured", "AI | ML"],
     description:
@@ -104,7 +140,7 @@ export const projects: Project[] = [
     link: "https://dev.to/zlash65/building-a-rag-powered-pdf-chatbot-with-langchain-streamlit-and-faiss-9i9",
     thumbnail: "/assets/gifs/blogs-rag-bot-basic.gif",
     tags: ["Gen-AI", "LLM", "Langchain", "Streamlit", "RAG", "FAISS"],
-  },
+  },*/
   {
     title: "Building an AI Chatbot with LangChain, FastAPI & Streamlit",
     categories: ["Featured", "AI | ML"],

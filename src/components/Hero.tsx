@@ -1,6 +1,30 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, Download, ExternalLink } from "lucide-react";
+import { MapPin, ChevronDown } from "lucide-react";
+
+// Animated gradient ring for profile photo
+const GradientRing: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  return (
+    <div className="relative">
+      {/* Outer glow */}
+      <div className="absolute -inset-8 bg-gradient-radial from-neon-purple/20 via-transparent to-transparent blur-2xl opacity-60" />
+
+      {/* Rotating gradient border */}
+      <div className="relative rounded-2xl p-[3px] overflow-hidden">
+        <div
+          className="absolute inset-0 rounded-2xl"
+          style={{
+            background: 'conic-gradient(from 0deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b, #10b981, #06b6d4, #3b82f6)',
+            animation: 'gradient-rotate 4s linear infinite',
+          }}
+        />
+        <div className="relative rounded-[13px] overflow-hidden bg-space-900">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const Hero: React.FC = () => {
   const scrollToAbout = () => {
@@ -10,185 +34,245 @@ const Hero: React.FC = () => {
     }
   };
 
+  // Animation variants with refined timing
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
+        staggerChildren: 0.12,
+        delayChildren: 0.2,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 24 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
-        ease: "easeOut",
+        duration: 0.7,
+        ease: [0.22, 1, 0.36, 1],
       },
     },
   };
 
+  const scaleVariants = {
+    hidden: { opacity: 0, scale: 0.9 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: 0.7,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+  };
+
+  // Highlight cards with visual interest
+  const highlightCards = [
+    {
+      emoji: "🚀",
+      title: "YC Unicorn Impact",
+      titleColor: "text-purple-400",
+      description: "Scaled YC S17 Startup to Unicorn",
+    },
+    {
+      emoji: "💰",
+      title: "Transaction Volume",
+      titleColor: "text-amber-400",
+      description: "Systems processing ₹1B+ transactions",
+    },
+    {
+      emoji: "📉",
+      title: "Cost Optimization",
+      titleColor: "text-emerald-400",
+      description: "Saved $75K+/year in infra costs",
+    },
+    {
+      emoji: "⚡",
+      title: "Speed Optimization",
+      titleColor: "text-cyan-400",
+      description: "70% faster CI/CD pipelines",
+    },
+    {
+      emoji: "🐳",
+      title: "Container Optimization",
+      titleColor: "text-blue-400",
+      description: "70% smaller Docker images",
+    },
+    {
+      emoji: "🏗️",
+      title: "Terraform Modules",
+      titleColor: "text-orange-400",
+      description: "Published reusable IaC modules",
+    },
+    {
+      emoji: "📦",
+      title: "npm Package",
+      titleColor: "text-red-400",
+      description: "Published MCP server on npm",
+    },
+    {
+      emoji: "🐍",
+      title: "PyPI Package",
+      titleColor: "text-yellow-400",
+      description: "Published MCP server on PyPI",
+    },
+  ];
+
+
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center justify-center px-4 pt-16"
+      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-24 pb-16 relative overflow-hidden"
     >
-      <div className="max-w-4xl mx-auto text-center">
+      <div className="max-w-6xl mx-auto w-full relative z-10">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="space-y-8"
+          className="w-full flex flex-col items-center gap-16 lg:gap-12"
         >
-          {/* Greeting */}
-          <motion.div variants={itemVariants} className="space-y-2">
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="inline-block"
-            >
-              <div className="text-4xl mb-4">👋</div>
+          {/* Hero Header Section */}
+          <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-16 w-full lg:w-3/4">
+            {/* Profile Image with Gradient Ring */}
+            <motion.div variants={scaleVariants} className="shrink-0">
+              <GradientRing>
+                <div className="relative w-44 h-44 sm:w-52 sm:h-52 lg:w-60 lg:h-60 group">
+                  <img
+                    src="/assets/images/profile.jpg"
+                    alt="Zarrar Shaikh"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  {/* Overlay on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-space-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                </div>
+              </GradientRing>
             </motion.div>
-            <motion.h1
-              className="text-4xl md:text-6xl lg:text-7xl font-bold"
-              variants={itemVariants}
-            >
-              <span className="bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink bg-clip-text text-transparent">
-                Hi, I'm Zarrar
-              </span>
-            </motion.h1>
-          </motion.div>
 
-          {/* Tagline */}
-          <motion.div variants={itemVariants}>
-            <h2 className="text-xl md:text-2xl lg:text-3xl font-light text-gray-600 dark:text-gray-300 leading-relaxed">
-              Senior DevOps, Automation & AI Application Engineer
-            </h2>
-            <p className="text-lg md:text-xl text-gray-500 dark:text-gray-400 mt-4 leading-relaxed max-w-3xl mx-auto">
-              I simplify complex problems with clean, scalable systems.
-              <br className="hidden md:block" />
-              <span className="text-neon-blue font-medium">8+ years</span>{" "}
-              building production-grade systems for fast-growing startups.
-            </p>
-          </motion.div>
+            {/* Intro Content */}
+            <div className="flex-1 text-center lg:text-left space-y-6 lg:-mt-0">
+              {/* Name */}
+              <motion.div variants={itemVariants}>
+                <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1]">
+                  <span className="gradient-text">Zarrar Shaikh</span>
+                </h1>
+              </motion.div>
 
-          {/* Key Points */}
-          <motion.div variants={itemVariants} className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="p-4 rounded-lg bg-white/5 dark:bg-white/5 backdrop-blur-sm border border-white/10"
-              >
-                <div className="text-neon-blue font-semibold">
-                  🚀 YC Unicorn Impact
-                </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                  Led AWS migration at YC S17 unicorn
-                </div>
+              {/* Title */}
+              <motion.div variants={itemVariants}>
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-medium text-gray-300 tracking-tight">
+                  Sr. DevOps, Backend & GenAI Engineer
+                </h2>
               </motion.div>
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="p-4 rounded-lg bg-white/5 dark:bg-white/5 backdrop-blur-sm border border-white/10"
+
+              {/* Description */}
+              <motion.p
+                variants={itemVariants}
+                className="text-base sm:text-lg text-gray-400 leading-relaxed max-w-2xl mx-auto lg:mx-0"
               >
-                <div className="text-neon-purple font-semibold">
-                  💰 Transaction Volume
-                </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                  Built systems processing ₹1B+ transactions
-                </div>
-              </motion.div>
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="p-4 rounded-lg bg-white/5 dark:bg-white/5 backdrop-blur-sm border border-white/10"
-              >
-                <div className="text-neon-pink font-semibold">
-                  💰 Cost Optimization
-                </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                  Saved $72K+/year in infrastructure costs
-                </div>
-              </motion.div>
+                Building reliable cloud platforms, CI/CD automation, and infrastructure-as-code for fast-moving startups — with a focus on cost optimization, developer experience, and GenAI integrations.
+              </motion.p>
+            </div>
+          </div>
+
+          {/* Highlight Cards */}
+          <motion.div variants={itemVariants} className="w-full">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-3">
+              {highlightCards.map((card) => (
+                <motion.div
+                  key={card.title}
+                  className="glass-card hover-glow p-4 text-center group cursor-default"
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                >
+                  <div className="text-xl mb-2">{card.emoji}</div>
+                  <div className={`font-semibold text-sm ${card.titleColor} mb-1`}>{card.title}</div>
+                  <div className="text-xs text-gray-300 leading-snug">{card.description}</div>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
 
-          {/* CTA Buttons */}
+
+          {/* Status Badges */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            className="flex flex-wrap items-center justify-center gap-4"
           >
-            {/* Temporarily disabled - NDA compliance */}
-            {/* <motion.a
-              href="https://drive.google.com/drive/folders/1dZLF90-VlfEzu_SrwDRT0a-ArcmP2HYh"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-4 bg-gradient-to-r from-neon-blue to-neon-purple text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 group"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Download size={20} />
-              Resume & Cover Letter
-              <ExternalLink
-                size={16}
-                className="group-hover:translate-x-1 transition-transform"
-              />
-            </motion.a> */}
+            {/* Open to opportunities */}
+            <div className="group flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 transition-all duration-300 hover:border-emerald-500/40 hover:bg-emerald-500/15">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+              </span>
+              <span className="text-sm font-medium text-emerald-400">Open to opportunities</span>
+            </div>
 
+            {/* Location */}
+            <div className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-gray-400 transition-all duration-300 hover:border-white/20 hover:bg-white/8">
+              <MapPin size={16} className="text-purple-400" />
+              <span className="text-sm font-medium">Toronto · Remote</span>
+            </div>
+          </motion.div>
+
+          {/* CTA Button */}
+          <motion.div variants={itemVariants}>
             <motion.button
               onClick={scrollToAbout}
-              className="px-8 py-4 border-2 border-neon-blue text-neon-blue font-semibold rounded-lg hover:bg-neon-blue hover:text-white transition-all duration-300 flex items-center gap-2"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              className="group relative px-8 py-4 rounded-2xl font-semibold text-white overflow-hidden"
+              style={{
+                background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%)',
+                border: '1px solid rgba(139, 92, 246, 0.3)',
+              }}
+              whileHover={{
+                scale: 1.02,
+                boxShadow: '0 0 40px rgba(139, 92, 246, 0.3), 0 0 80px rgba(59, 130, 246, 0.2)',
+              }}
+              whileTap={{ scale: 0.98 }}
             >
-              Learn More
-              <ArrowDown size={20} />
+              {/* Shimmer effect */}
+              <div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                style={{
+                  background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent)',
+                  backgroundSize: '200% 100%',
+                  animation: 'shimmer 2s linear infinite',
+                }}
+              />
+              <span className="relative flex items-center gap-3">
+                <span>Explore My Work</span>
+                <ChevronDown
+                  size={20}
+                  className="transition-transform duration-300 group-hover:translate-y-1"
+                />
+              </span>
             </motion.button>
-          </motion.div>
-
-          {/* Current Focus */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-12 p-6 rounded-2xl bg-gradient-to-br from-neon-blue/20 via-neon-purple/15 to-neon-pink/10 border-2 border-neon-blue/30 backdrop-blur-md shadow-2xl hover:shadow-neon-blue/20 transition-all duration-300"
-            whileHover={{ scale: 1.02, borderColor: "rgba(0, 240, 255, 0.5)" }}
-          >
-            <div className="flex items-center gap-2 mb-3">
-              <motion.div
-                animate={{
-                  rotate: [0, 10, -10, 10, 0],
-                  scale: [1, 1.1, 1, 1.1, 1]
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  repeatDelay: 3
-                }}
-                className="text-xl"
-              >
-                🔭
-              </motion.div>
-              <div className="text-base font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">
-                Currently Exploring
-              </div>
-            </div>
-            <div className="text-sm md:text-base text-gray-600 dark:text-gray-200 leading-relaxed space-y-2">
-              <div>
-                <span className="font-semibold text-neon-blue">Production LLM infrastructure:</span> vector databases (Qdrant, ChromaDB, FAISS), Dagster orchestration, MCP servers, and AI agent tooling
-              </div>
-              <div>
-                <span className="font-semibold text-neon-purple">Infrastructure scaling:</span> optimizing systems to support millions of users with zero downtime
-              </div>
-              <div>
-                <span className="font-semibold text-neon-pink">Security research:</span> vulnerability discovery and responsible disclosure (3 critical Sev-0 reports)
-              </div>
-            </div>
           </motion.div>
         </motion.div>
       </div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.5, duration: 0.6 }}
+      >
+        <motion.div
+          className="w-6 h-10 rounded-full border-2 border-white/20 flex items-start justify-center p-2"
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <motion.div
+            className="w-1.5 h-1.5 rounded-full bg-white/60"
+            animate={{ y: [0, 12, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </motion.div>
+      </motion.div>
     </section>
   );
 };

@@ -73,7 +73,7 @@ const ProjectsSection: React.FC = () => {
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
               Projects I've built recently across web development, AI tools,
-              finance dashboards, and creative design.
+              finance dashboards, and creative design
             </p>
           </motion.div>
 
