@@ -21,7 +21,7 @@ const BlogsSection: React.FC = () => {
               </span>
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
-              Insights, how-tos, and experiments I've written about.
+              Insights, how-tos, and experiments I've written about
             </p>
           </motion.div>
 
