@@ -64,15 +64,15 @@ const About: React.FC = () => {
           viewport={{ once: true, amount: 0.05 }}
         >
           {/* Section Header */}
-          <motion.div variants={itemVariants} className="text-center mb-16">
+          <motion.div variants={itemVariants} className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               <span className="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">
                 About Me
               </span>
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
-              Senior DevOps, Automation & AI engineer who loves simplifying complex
-              problems with clean, scalable systems
+              Senior DevOps, Backend, Automations & GenAI Engineer who loves simplifying
+              complex problems with clean, scalable systems
             </p>
           </motion.div>
 
@@ -90,8 +90,7 @@ const About: React.FC = () => {
                     production-grade systems for fast-growing startups – from
                     designing payroll infra that processed ₹1B+ in transactions
                     to migrating entire companies to AWS, and most recently
-                    deploying production LLM infrastructure with vector databases
-                    and AI agent tooling.
+                    deploying production LLM infrastructure.
                   </p>
                   <p>
                     📈 I care about cost efficiency, developer experience, and
@@ -138,8 +137,8 @@ const About: React.FC = () => {
                       <strong className="text-neon-pink">
                         Performance Optimization:
                       </strong>{" "}
-                      Reduced ECS deployment time from 50+ minutes to under 15
-                      minutes through Docker optimizations
+                      Reduced deployment time from 50+ minutes to &lt;15
+                      minutes through pipeline & docker optimizations
                     </p>
                   </div>
                   <div className="flex items-start gap-3">
@@ -148,7 +147,16 @@ const About: React.FC = () => {
                       <strong className="text-neon-cyan">
                         Cost Optimization:
                       </strong>{" "}
-                      Saved $72K+/year across roles through cloud optimization and infrastructure automation
+                      Saved $75K+/year across roles through infrastructure and cloud optimizations
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-2 h-2 bg-neon-green rounded-full mt-2 flex-shrink-0"></div>
+                    <p>
+                      <strong className="text-neon-green">
+                        Open Source MCP Server:
+                      </strong>{" "}
+                      Published npm and PyPI MCP server packages with 500+ downloads in the week since publishing
                     </p>
                   </div>
                 </div>
@@ -224,6 +232,39 @@ const About: React.FC = () => {
               </div>
             </motion.div>
           </div>
+
+          {/* Key Strengths */}
+          <motion.div variants={itemVariants} className="mt-12">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
+              <motion.div
+                className="glass-card hover-glow p-4 text-center group cursor-default"
+                whileHover={{ y: -3, scale: 1.02 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              >
+                <div className="text-xl mb-2">🚀</div>
+                <div className="font-semibold text-sm text-purple-400 mb-1">Scalability</div>
+                <div className="text-xs text-gray-300 leading-snug">Startup to unicorn systems</div>
+              </motion.div>
+              <motion.div
+                className="glass-card hover-glow p-4 text-center group cursor-default"
+                whileHover={{ y: -3, scale: 1.02 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              >
+                <div className="text-xl mb-2">🔧</div>
+                <div className="font-semibold text-sm text-blue-400 mb-1">DevOps Excellence</div>
+                <div className="text-xs text-gray-300 leading-snug">IaC, CI/CD, cloud-native</div>
+              </motion.div>
+              <motion.div
+                className="glass-card hover-glow p-4 text-center group cursor-default"
+                whileHover={{ y: -3, scale: 1.02 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              >
+                <div className="text-xl mb-2">💡</div>
+                <div className="font-semibold text-sm text-pink-400 mb-1">AI & Innovation</div>
+                <div className="text-xs text-gray-300 leading-snug">LLMs, vector DBs, MCP</div>
+              </motion.div>
+            </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
