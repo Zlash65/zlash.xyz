@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Experience from "./components/Experience";
-import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Education from "./components/Education";
-import StarField from "./components/StarField";
+import SpaceDotField from "./components/SpaceDotField";
 import FloatingElements from "./components/FloatingElements";
 import ProjectsSection from "./components/ProjectsSection";
 import BlogSection from "./components/BlogsSection";
+import PublishedPackages from "./components/PublishedPackages";
 
 function App() {
   const [darkMode, setDarkMode] = useState(true);
@@ -43,7 +43,7 @@ function App() {
           : "bg-gradient-to-br from-blue-50 via-white to-purple-50 text-gray-900"
       }`}
     >
-      <StarField />
+      <SpaceDotField />
       <FloatingElements />
 
       <div className="relative z-10">
@@ -57,6 +57,7 @@ function App() {
           <Hero />
           <About />
           <Experience />
+          <PublishedPackages />
           <BlogSection />
           <ProjectsSection />
           <Skills />
