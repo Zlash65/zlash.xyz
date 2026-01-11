@@ -24,6 +24,7 @@ const Header: React.FC<HeaderProps> = ({ darkMode, toggleDarkMode }) => {
     { id: "hero", label: "Home" },
     { id: "about", label: "About" },
     { id: "experience", label: "Experience" },
+    { id: "packages", label: "Packages" },
     { id: "blogs", label: "Blogs" },
     { id: "projects", label: "Projects" },
     { id: "skills", label: "Skills" },
@@ -87,14 +88,14 @@ const Header: React.FC<HeaderProps> = ({ darkMode, toggleDarkMode }) => {
           {/* Logo */}
           <motion.div
             whileHover={{ scale: 1.05 }}
-            className="flex items-center space-x-2"
+            className="flex items-center"
           >
-            <div
-              className={`w-8 h-8 rounded-lg bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center`}
-            >
-              <span className="text-white font-bold text-sm">ZS</span>
-            </div>
-            <span className="font-mono font-bold text-lg">Zarrar Shaikh</span>
+            <span className="text-xl font-mono tracking-wide">
+              <span className={darkMode ? "text-gray-500" : "text-gray-400"}>(</span>
+              <span className="font-semibold tracking-normal">zlash</span>
+              <span className="text-neon-blue font-semibold tracking-normal">.xyz</span>
+              <span className={darkMode ? "text-gray-500" : "text-gray-400"}>)</span>
+            </span>
           </motion.div>
 
           {/* Desktop Navigation */}
