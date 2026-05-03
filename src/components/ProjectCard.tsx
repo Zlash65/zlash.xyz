@@ -1,130 +1,117 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { getThumbnail, hoverLabels } from "../lib/utils";
-import { Eye, Play, Github, ExternalLink } from "lucide-react";
+import { ExternalLink, Github, Play } from "lucide-react";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { Card, CardContent } from "./ui/card";
 import { Project } from "../lib/types";
+import { getThumbnail } from "../lib/utils";
 
-interface Props {
+interface ProjectCardProps {
   project: Project;
   onClick: () => void;
 }
 
-const ProjectCard: React.FC<Props> = ({ project, onClick }) => {
+const ACTION_LABELS: Partial<Record<Project["mediaType"], string>> = {
+  blog: "Read",
+  website: "Open",
+  video: "Watch",
+  code: "Code",
+};
+
+const actionLabel = (project: Project) =>
+  ACTION_LABELS[project.mediaType] ?? "View";
+
+const ProjectActionIcon = ({ project }: { project: Project }) =>
+  project.mediaType === "video" ? <Play /> : <ExternalLink />;
+
+const ProjectTags = ({ tags }: { tags?: string[] }) => {
+  const visibleTags = tags?.slice(0, 5) ?? [];
+  if (visibleTags.length === 0) return null;
+
   return (
-    <motion.div
-      whileHover={{ scale: 1.05 }}
-      className="relative group cursor-pointer"
-      onClick={onClick}
-    >
-      <div className="bg-white/5 dark:bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-neon-blue/30 transition-all duration-300 h-full flex flex-col">
-        <div className="relative mb-4 h-48 bg-gradient-to-br from-neon-blue/10 to-neon-purple/10 rounded-lg overflow-hidden">
+    <div className="mt-4 flex flex-wrap gap-2">
+      {visibleTags.map((tag) => (
+        <Badge key={tag} variant="outline" className="bg-background/50">
+          {tag}
+        </Badge>
+      ))}
+    </div>
+  );
+};
+
+const ProjectLinks = ({ project }: { project: Project }) => (
+  <>
+    {project.github && (
+      <Button asChild size="sm" variant="outline">
+        <a href={project.github} target="_blank" rel="noopener noreferrer">
+          <Github />
+          GitHub
+        </a>
+      </Button>
+    )}
+
+    {project.source && (
+      <Button asChild size="sm" variant="outline">
+        <a href={project.source} target="_blank" rel="noopener noreferrer">
+          <ExternalLink />
+          Source
+        </a>
+      </Button>
+    )}
+  </>
+);
+
+const ProjectCard = ({ project, onClick }: ProjectCardProps) => {
+  const thumbnail = getThumbnail(project);
+
+  return (
+    <Card className="glass-card group relative h-full overflow-hidden transition-colors duration-200 hover:border-primary/35 motion-reduce:transition-none">
+      <CardContent className="flex h-full flex-col p-0">
+        <div className="relative aspect-[16/10] overflow-hidden bg-muted">
           <img
-            src={getThumbnail(project)}
+            src={thumbnail}
             alt={project.title}
             loading="lazy"
-            className="w-full h-full object-cover"
-            onError={(e) => {
-              (e.currentTarget as HTMLImageElement).onerror = null;
-              e.currentTarget.src = "/assets/images/placeholder.png";
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = "/assets/images/placeholder.png";
             }}
           />
-          <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-            <Eye className="text-white w-10 h-10 mb-2" />
-            <span className="text-white uppercase text-sm tracking-wide">
-              {hoverLabels[project.mediaType]}
-            </span>
+          <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent opacity-80" />
+          <div className="absolute left-3 top-3">
+            <Badge variant="muted" className="bg-background/85 backdrop-blur">
+              {project.mediaType}
+            </Badge>
           </div>
         </div>
 
-        <div className="flex-1 flex flex-col">
-          <h3 className="text-xl font-semibold mb-3 text-neon-blue">
-            {project.title}
+        <div className="flex flex-1 flex-col p-5">
+          <h3 className="font-display text-xl font-semibold leading-tight tracking-tight text-foreground">
+            <button
+              type="button"
+              onClick={onClick}
+              className="rounded-md text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              {project.title}
+            </button>
           </h3>
-          <p className="text-gray-600 dark:text-gray-300 mb-4 flex-1 line-clamp-3">
+          <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">
             {project.description}
           </p>
 
-          {project.tags && (
-            <div className="flex flex-wrap gap-2 mb-4">
-              {project.tags.map((t) => (
-                <span
-                  key={t}
-                  className="px-2 py-1 text-xs bg-neon-blue/20 text-neon-blue rounded-full"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          )}
+          <ProjectTags tags={project.tags} />
 
-          <div className="mt-auto flex flex-wrap gap-2">
-            {project.mediaType === "video" && (
-              <motion.button
-                className="flex items-center gap-1 px-3 py-2 bg-neon-blue text-white text-sm rounded-lg hover:bg-neon-blue/80 transition-colors"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (project.mediaFormat === "youtube") {
-                    window.open(project.link, "_blank", "noopener,noreferrer");
-                  } else {
-                    onClick();
-                  }
-                }}
-              >
-                <Play size={14} />
-                Watch
-              </motion.button>
-            )}
+          <div className="relative z-10 mt-auto flex flex-wrap gap-2 pt-5">
+            <Button type="button" size="sm" onClick={onClick}>
+              <ProjectActionIcon project={project} />
+              {actionLabel(project)}
+            </Button>
 
-            {project.mediaType === "website" && (
-              <motion.a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1 px-3 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition-colors"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <ExternalLink size={14} />
-                Live
-              </motion.a>
-            )}
-
-            {project.github && (
-              <motion.a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1 px-3 py-2 bg-gray-700 text-white text-sm rounded-lg hover:bg-gray-600 transition-colors"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Github size={14} />
-                Code
-              </motion.a>
-            )}
-
-            {project.source && (
-              <motion.a
-                href={project.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1 px-3 py-2 bg-neon-purple text-white text-sm rounded-lg hover:bg-neon-purple/80 transition-colors"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <ExternalLink size={14} />
-                Source
-              </motion.a>
-            )}
+            <ProjectLinks project={project} />
           </div>
         </div>
-      </div>
-    </motion.div>
+      </CardContent>
+    </Card>
   );
 };
 

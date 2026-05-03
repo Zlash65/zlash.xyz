@@ -155,3 +155,5 @@ dist-ssr
 AGENTS.md
 CLAUDE.md
 GEMINI.md
+.codex
+.agents

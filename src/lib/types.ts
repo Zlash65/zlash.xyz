@@ -12,4 +12,6 @@ export interface Project {
   github?: string;
   source?: string;
   tags?: string[];
+  isPackage?: boolean;
+  hidden?: boolean;
 }

@@ -49,8 +49,7 @@ import {
 } from "react-icons/si";
 import { IconType } from "react-icons";
 
-// Map of tech names to react-icons components
-export const techIconComponents: Record<string, IconType> = {
+const techIconComponents: Record<string, IconType> = {
   // Backend & APIs
   Python: SiPython,
   FastAPI: SiFastapi,
@@ -115,8 +114,7 @@ export const techIconComponents: Record<string, IconType> = {
   Confluence: SiConfluence,
 };
 
-// Map of tech names to SVG icon paths (for techs not in react-icons)
-export const techIconSvgPaths: Record<string, string> = {
+const techIconSvgPaths: Record<string, string> = {
   // AI & ML (using local SVGs)
   Anthropic: "/assets/skill-icons/anthropic-dark.svg",
   "AWS Bedrock": "/assets/skill-icons/bedrock-dark.svg",
@@ -134,18 +132,13 @@ export const techIconSvgPaths: Record<string, string> = {
   systemd: "/assets/skill-icons/systemd-dark.svg",
 
   // Others without react-icons
-  Frappe: "/assets/skill-icons/frappe.svg",
-  Qdrant: "/assets/skill-icons/qdrant-dark.svg",
-  Dagster: "/assets/skill-icons/dagster-dark.svg",
-
   // Fallbacks for common ones
   "AWS Cognito": "/assets/skill-icons/aws-dark.svg",
   "AWS EFS": "/assets/skill-icons/aws-dark.svg",
   "AWS ALB": "/assets/skill-icons/aws-dark.svg",
 };
 
-// Brand colors for each technology
-export const techBrandColors: Record<string, string> = {
+const techBrandColors: Record<string, string> = {
   // Backend & APIs
   Python: "#3776AB",
   FastAPI: "#009688",
@@ -237,27 +230,14 @@ export const techBrandColors: Record<string, string> = {
   Retool: "#0086FF",
 };
 
-// Helper to check if a tech has a react-icon component
-export const hasTechIcon = (tech: string): boolean => {
-  return tech in techIconComponents;
-};
-
-// Helper to check if a tech has an SVG icon
-export const hasTechSvg = (tech: string): boolean => {
-  return tech in techIconSvgPaths;
-};
-
-// Get icon for tech (returns component or null)
 export const getTechIcon = (tech: string): IconType | null => {
   return techIconComponents[tech] || null;
 };
 
-// Get SVG path for tech
 export const getTechSvgPath = (tech: string): string | null => {
   return techIconSvgPaths[tech] || null;
 };
 
-// Get brand color for tech
 export const getTechColor = (tech: string): string => {
   return techBrandColors[tech] || "#6B7280";
 };

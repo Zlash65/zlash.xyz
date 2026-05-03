@@ -1,7 +1,6 @@
 import { Project } from "./types";
 
 export const projects: Project[] = [
-  // Published MCP Servers (Featured)
   {
     title: "PostgreSQL SSH MCP Server",
     categories: ["Featured", "AI | ML", "DevOps"],
@@ -12,7 +11,17 @@ export const projects: Project[] = [
     link: "https://github.com/Zlash65/postgresql-ssh-mcp",
     github: "https://github.com/Zlash65/postgresql-ssh-mcp",
     thumbnail: "/assets/images/projects-postgresql-ssh-mcp.png",
-    tags: ["MCP", "TypeScript", "Node.js", "PostgreSQL", "SSH", "npm", "Claude", "ChatGPT"],
+    isPackage: true,
+    tags: [
+      "MCP",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "SSH",
+      "npm",
+      "Claude",
+      "ChatGPT",
+    ],
   },
   {
     title: "Amazon Bedrock KB MCP",
@@ -24,7 +33,17 @@ export const projects: Project[] = [
     link: "https://github.com/Zlash65/amazon-bedrock-knowledge-base-mcp",
     github: "https://github.com/Zlash65/amazon-bedrock-knowledge-base-mcp",
     thumbnail: "/assets/images/projects-bedrock-kb-mcp.png",
-    tags: ["MCP", "Python", "AWS Bedrock", "FastAPI", "PyPI", "FastMCP", "Claude", "ChatGPT"],
+    isPackage: true,
+    tags: [
+      "MCP",
+      "Python",
+      "AWS Bedrock",
+      "FastAPI",
+      "PyPI",
+      "FastMCP",
+      "Claude",
+      "ChatGPT",
+    ],
   },
   {
     title: "PostgreSQL MCP Server with Built-in SSH Tunneling",
@@ -58,7 +77,15 @@ export const projects: Project[] = [
     link: "https://github.com/Zlash65/rag-bot-fastapi",
     github: "https://github.com/Zlash65/rag-bot-fastapi",
     thumbnail: "/assets/gifs/blogs-rag-bot-fastapi.gif",
-    tags: ["Gen-AI", "LLM", "Langchain", "FastAPI", "Streamlit", "RAG", "ChromaDB"],
+    tags: [
+      "Gen-AI",
+      "LLM",
+      "Langchain",
+      "FastAPI",
+      "Streamlit",
+      "RAG",
+      "ChromaDB",
+    ],
   },
   {
     title: "RAG PDFBot V2 - Modular",
@@ -117,7 +144,15 @@ export const projects: Project[] = [
     mediaFormat: "remote",
     link: "https://dev.to/zlash65/rag-pdfbot-v3-from-prototype-to-production-ready-ish-32f7",
     thumbnail: "/assets/gifs/blogs-rag-bot-fastapi.gif",
-    tags: ["Gen-AI", "LLM", "Langchain", "FastAPI", "Streamlit", "RAG", "ChromaDB"],
+    tags: [
+      "Gen-AI",
+      "LLM",
+      "Langchain",
+      "FastAPI",
+      "Streamlit",
+      "RAG",
+      "ChromaDB",
+    ],
   },
   {
     title: "RAG PDFBot V2 - Modular",
@@ -130,17 +165,6 @@ export const projects: Project[] = [
     thumbnail: "/assets/gifs/blogs-rag-bot-chroma.gif",
     tags: ["Gen-AI", "LLM", "Langchain", "Streamlit", "RAG", "ChromaDB"],
   },
-  /*{
-    title: "RAG PDFBot V1 - Monolith",
-    categories: ["Featured", "AI | ML"],
-    description:
-      "A RAG chatbot using LangChain, Streamlit & FAISS with Multi-LLM support to answer questions from uploaded PDFs.",
-    mediaType: "blog",
-    mediaFormat: "remote",
-    link: "https://dev.to/zlash65/building-a-rag-powered-pdf-chatbot-with-langchain-streamlit-and-faiss-9i9",
-    thumbnail: "/assets/gifs/blogs-rag-bot-basic.gif",
-    tags: ["Gen-AI", "LLM", "Langchain", "Streamlit", "RAG", "FAISS"],
-  },*/
   {
     title: "Building an AI Chatbot with LangChain, FastAPI & Streamlit",
     categories: ["Featured", "AI | ML"],
@@ -172,7 +196,7 @@ export const projects: Project[] = [
     mediaType: "blog",
     mediaFormat: "remote",
     link: "https://medium.com/swlh/setting-up-jitsi-meet-on-your-server-b29ca29ef345",
-    thumbnail: "assets/images/blogs-setting-up-jitsi-meet.png",
+    thumbnail: "/assets/images/blogs-setting-up-jitsi-meet.png",
     tags: ["Jitsi Meet", "Self-hosting", "DevOps", "Video Conferencing"],
   },
   {
@@ -278,7 +302,7 @@ export const projects: Project[] = [
     mediaType: "code",
     mediaFormat: "remote",
     link: "https://github.com/Zlash65/Crypto",
-    thumbnail: "/assets/images/projects-crypto.png",
+    thumbnail: "/assets/images/placeholder.png",
     github: "https://github.com/Zlash65/Crypto",
     tags: ["Frappe", "Cryptocurrency", "Alerts"],
   },
@@ -301,7 +325,7 @@ export const projects: Project[] = [
     mediaType: "code",
     mediaFormat: "remote",
     link: "https://github.com/speedforce-sih17/shikshak",
-    thumbnail: "/assets/images/projects-shikshak.png",
+    thumbnail: "/assets/images/placeholder.png",
     github: "https://github.com/speedforce-sih17/shikshak",
     tags: ["Education", "Platform", "Recruitment", "Android"],
   },
@@ -316,6 +340,7 @@ export const projects: Project[] = [
     thumbnail: "/assets/images/projects-eleventy-tailwind-website.png",
     github: "https://github.com/Zlash65/eleventy-website",
     tags: ["11ty", "Tailwind CSS", "Responsive"],
+    hidden: true,
   },
   {
     title: "Animated Brand Logo – Proton VPN",
@@ -340,17 +365,6 @@ export const projects: Project[] = [
     thumbnail: "/assets/images/projects-crunchyroll-logo-reveal.png",
     tags: ["Motion Design", "Adobe After Effects"],
   },
-  /*{
-    title: 'Motion Design – Preproduction',
-    categories: ['Motion Design'],
-    description:
-      'Short motion-graphics piece exploring pre-production concepts created in Adobe After Effects.',
-    mediaType: 'video',
-    mediaFormat: 'local',
-    link: '/public/assets/videos/projects-motion-design-preproduction.mp4',
-    thumbnail: '/public/assets/images/projects-motion-design-preproduction.png',
-    tags: ['Motion Design', 'Adobe After Effects', 'Rhetoric'],
-  },*/
   {
     title: "Motion Design – Kinetic Typography",
     categories: ["Motion Design"],
