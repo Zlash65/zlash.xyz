@@ -1,68 +1,51 @@
-import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useCallback, useEffect, useState } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Experience from "./components/Experience";
+import ProjectsSection from "./components/ProjectsSection";
 import Skills from "./components/Skills";
 import Education from "./components/Education";
+import Contact from "./components/Contact";
 import SpaceDotField from "./components/SpaceDotField";
-import FloatingElements from "./components/FloatingElements";
-import ProjectsSection from "./components/ProjectsSection";
-import BlogSection from "./components/BlogsSection";
-import PublishedPackages from "./components/PublishedPackages";
+import SplineBackground from "./components/SplineBackground";
+
+const readInitialDarkMode = (): boolean => {
+  try {
+    const saved = localStorage.getItem("darkMode");
+    if (saved !== null) return JSON.parse(saved);
+  } catch {
+    // ignore
+  }
+  return true;
+};
 
 function App() {
-  const [darkMode, setDarkMode] = useState(true);
-
-  useEffect(() => {
-    const savedMode = localStorage.getItem("darkMode");
-    if (savedMode !== null) {
-      setDarkMode(JSON.parse(savedMode));
-    }
-  }, []);
+  const [darkMode, setDarkMode] = useState<boolean>(readInitialDarkMode);
 
   useEffect(() => {
     localStorage.setItem("darkMode", JSON.stringify(darkMode));
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
 
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-  };
+  const toggleDarkMode = useCallback(() => setDarkMode((mode) => !mode), []);
 
   return (
-    <div
-      className={`min-h-screen transition-colors duration-300 ${
-        darkMode
-          ? "bg-gradient-to-br from-space-900 via-space-800 to-space-900 text-white"
-          : "bg-gradient-to-br from-blue-50 via-white to-purple-50 text-gray-900"
-      }`}
-    >
+    <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <SpaceDotField />
-      <FloatingElements />
+      <SplineBackground />
 
-      <div className="relative z-10">
+      <div className="pointer-events-none relative z-10">
         <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-
-        <motion.main
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-        >
+        <main>
           <Hero />
           <About />
           <Experience />
-          <PublishedPackages />
-          <BlogSection />
           <ProjectsSection />
           <Skills />
           <Education />
-        </motion.main>
+          <Contact />
+        </main>
       </div>
     </div>
   );

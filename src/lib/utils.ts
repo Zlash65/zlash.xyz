@@ -1,26 +1,43 @@
-import { Project } from "./types";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+import { Project, type MediaType } from "./types";
 
-export const hoverLabels: Record<Project["mediaType"], string> = {
-  video: "watch video",
-  gif: "view gif",
-  image: "view image",
-  website: "view live",
-  code: "view code",
-  blog: "read blog",
+export const cn = (...inputs: ClassValue[]) => {
+  return twMerge(clsx(inputs));
 };
 
 export const getYouTubeId = (url: string): string => {
-  const match = url.match(/(?:youtube\.com.*[\?&]v=|youtu\.be\/)([\w-]{11})/);
+  const match = url.match(/(?:youtube\.com.*[?&]v=|youtu\.be\/)([\w-]{11})/);
   return match ? match[1] : "";
 };
 
+const getYouTubeThumbnail = (p: Project): string | null => {
+  const id = getYouTubeId(p.link);
+  return id ? `https://img.youtube.com/vi/${id}/mqdefault.jpg` : null;
+};
+
+const getGeneratedThumbnail = (p: Project): string | null =>
+  p.mediaType === "video" && p.mediaFormat === "youtube"
+    ? getYouTubeThumbnail(p)
+    : null;
+
 export const getThumbnail = (p: Project): string => {
   if (p.thumbnail) return p.thumbnail;
+  return getGeneratedThumbnail(p) ?? "/assets/images/placeholder.png";
+};
 
-  if (p.mediaType === "video" && p.mediaFormat === "youtube") {
-    const id = getYouTubeId(p.link);
-    return id ? `https://img.youtube.com/vi/${id}/mqdefault.jpg` : "";
-  }
+export const scrollToSection = (id: string) => {
+  document
+    .getElementById(id)
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+};
 
-  return "/assets/images/placeholder.png";
+const inlineMediaFormats: Partial<Record<MediaType, Set<string>>> = {
+  video: new Set(["youtube", "local"]),
+  gif: new Set(["local"]),
+  image: new Set(["local"]),
+};
+
+export const isInlineMedia = ({ mediaType, mediaFormat }: Project): boolean => {
+  return inlineMediaFormats[mediaType]?.has(mediaFormat) ?? false;
 };
