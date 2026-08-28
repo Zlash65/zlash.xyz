@@ -40,11 +40,24 @@ const Hero = () => {
               variants={itemVariants}
               className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-lg border border-white/10 bg-neutral-950 shadow-2xl lg:mx-0 lg:max-w-none"
             >
-              <img
-                src="/assets/images/profile.jpg"
-                alt={profile.name}
-                className="h-full w-full object-cover brightness-90 saturate-50"
-              />
+              <picture className="block h-full w-full">
+                <source
+                  type="image/avif"
+                  srcSet="/assets/images/profile-512.avif 512w, /assets/images/profile-1024.avif 1024w"
+                  sizes="(min-width: 1344px) 477px, (min-width: 1024px) calc(40vw - 61px), (min-width: 448px) 384px, calc(100vw - 64px)"
+                />
+                <img
+                  src="/assets/images/profile.jpg"
+                  srcSet="/assets/images/profile-512.jpg 512w, /assets/images/profile.jpg 1024w"
+                  sizes="(min-width: 1344px) 477px, (min-width: 1024px) calc(40vw - 61px), (min-width: 448px) 384px, calc(100vw - 64px)"
+                  width={1024}
+                  height={1024}
+                  loading="eager"
+                  fetchPriority="high"
+                  alt={profile.name}
+                  className="block h-full w-full object-cover brightness-90 saturate-50"
+                />
+              </picture>
             </motion.div>
 
             <div>

@@ -9,6 +9,7 @@ export interface Project {
   mediaFormat: MediaFormat;
   link: string;
   thumbnail?: string;
+  cardThumbnail?: string;
   github?: string;
   source?: string;
   tags?: string[];

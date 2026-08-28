@@ -1,15 +1,15 @@
 # Zarrar Shaikh - Personal Portfolio
 
-A highly animated, responsive personal portfolio website built with React.js, Tailwind CSS, and Framer Motion. Features a Space/AI theme with continuous background animations, dark/light mode toggle, and interactive project showcases.
+A responsive personal portfolio built with React 18, TypeScript, Tailwind CSS, Framer Motion, and Spline. It presents my experience, skills, contact details, and 29 projects with dark/light themes and interactive media.
 
 ---
 
 ## 🚀 Features
 
 - **Dark Mode First**: Default dark theme with toggle functionality stored in localStorage
-- **Space/AI Theme**: Continuous background animations with floating particles, stars, and futuristic elements
+- **Layered Background**: Animated dot field with a deferred Spline 3D scene
 - **Responsive Design**: Mobile-first approach with smooth transitions across all devices
-- **Interactive Projects**: Hover previews for YouTube videos, live demos, and GitHub repositories
+- **Project Catalog**: 29 projects across Packages, AI/ML, Web, Integrations, Hackathons, Motion Design, and Writing
 - **Smooth Animations**: Powered by Framer Motion for fluid UI interactions
 - **Modern Tech Stack**: React.js functional components, Tailwind CSS, TypeScript
 
@@ -18,11 +18,12 @@ A highly animated, responsive personal portfolio website built with React.js, Ta
 ## 🛠️ Tech Stack
 
 - **Frontend**: React.js 18 with TypeScript
-- **Styling**: Tailwind CSS with custom theme extensions
-- **Animations**: Framer Motion for smooth transitions and interactions
-- **Icons**: Lucide React for consistent iconography
+- **Styling**: Tailwind CSS with a CSS-variable light/dark theme
+- **Animations**: Framer Motion and a lazy-loaded Spline scene
+- **Typography**: Archivo, Space Grotesk, and JetBrains Mono
+- **Icons**: Lucide React and React Icons
 - **Build Tool**: Vite for fast development and optimized builds
-- **Deployment**: Vercel-ready configuration
+- **Deployment**: Static production output in `dist/`
 
 ---
 
@@ -30,10 +31,10 @@ A highly animated, responsive personal portfolio website built with React.js, Ta
 
 The portfolio features a sophisticated Space/AI aesthetic with:
 
-- **Color Palette**: Deep space blues, electric accents, and AI-inspired highlights
-- **Background**: Animated starfield with floating particles and geometric shapes
-- **Typography**: Inter font family with Space Mono for code elements
-- **Animations**: Floating elements, particle systems, and smooth hover effects
+- **Color Palette**: Neutral light/dark surfaces with blue primary accents
+- **Background**: Animated dot field layered with a Spline 3D scene
+- **Typography**: Archivo for body copy, Space Grotesk for display text, and JetBrains Mono for code-style text
+- **Animations**: Section transitions, interactive card states, and reduced-motion fallbacks
 - **Glassmorphism**: Backdrop blur effects and subtle transparency
 
 ---
@@ -43,9 +44,10 @@ The portfolio features a sophisticated Space/AI aesthetic with:
 1. **Hero**: Animated introduction with key highlights and call-to-action
 2. **About**: Personal information, professional summary, and hobbies
 3. **Experience**: Timeline of professional work history with detailed achievements
-4. **Projects**: Interactive grid showcasing 16+ projects with hover previews
+4. **Projects**: Filterable catalog of 29 projects with links and inline media
 5. **Skills**: Categorized technology stack with animated skill badges
 6. **Education**: Academic background and competitive achievements
+7. **Contact**: Location, email, phone numbers, and social links
 
 ---
 
@@ -61,8 +63,8 @@ The portfolio features a sophisticated Space/AI aesthetic with:
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/Zlash65/zlash.xyz.git
-   cd zlash.xyz
+   git clone https://github.com/Zlash65/zlash.space.git
+   cd zlash.space
    ```
 
 2. **Install dependencies**
@@ -99,11 +101,11 @@ No environment variables are required for this static portfolio site.
 
 ## 🎯 Performance Optimizations
 
-- **Lazy Loading**: Images and components load on demand
-- **Code Splitting**: Automatic code splitting with Vite
-- **Optimized Images**: WebP format with fallbacks
-- **Minimal Bundle**: Tree-shaking removes unused code
-- **Fast Refresh**: Hot module replacement during development
+- **Responsive Hero Image**: 512px and 1024px AVIF sources with progressive JPEG fallbacks
+- **Prioritized LCP Asset**: The hero portrait is preloaded with explicit dimensions and high fetch priority
+- **Responsive Project Images**: 640px and 1200px AVIF card sources use PNG fallbacks and load lazily as they approach the viewport
+- **Deferred 3D Background**: Spline is dynamically imported, mounted during browser idle time, and skipped when reduced motion is requested
+- **Production Build**: Vite minifies and tree-shakes the application
 
 ---
 
@@ -111,17 +113,19 @@ No environment variables are required for this static portfolio site.
 
 ### Changing Colors
 
-Update the color palette in `tailwind.config.js`:
+Theme colors are HSL variables in `src/index.css`. The semantic colors in `tailwind.config.js` reference these variables.
 
-```javascript
-colors: {
-  'neon': {
-    blue: '#3b82f6',
-    cyan: '#06b6d4',
-    purple: '#8b5cf6',
-    pink: '#ec4899',
-    green: '#10b981',
-  }
+```css
+:root {
+  --background: 0 0% 99%;
+  --foreground: 240 10% 3.9%;
+  --primary: 221 83% 53%;
+}
+
+.dark {
+  --background: 0 0% 1%;
+  --foreground: 0 0% 98%;
+  --primary: 217 91% 60%;
 }
 ```
 

@@ -44,7 +44,7 @@ export const profile = {
   name: "Zarrar Shaikh",
   title: "Senior Platform / DevOps / SRE Engineer",
   summary:
-    "8+ years building and scaling cloud infrastructure, CI/CD, backend systems, production automation, and AI infrastructure for startups across healthcare, fintech, and SaaS.",
+    "9+ years building and scaling cloud infrastructure, CI/CD, backend systems, production automation, and AI infrastructure for startups across healthcare, fintech, and SaaS.",
   location: "Toronto, ON",
   availability: "Open to work",
   email: "zarrar65@gmail.com",
@@ -53,14 +53,14 @@ export const profile = {
 };
 
 export const heroMetrics = [
-  { value: "8+", label: "Years shipping production systems" },
+  { value: "9+", label: "Years shipping production systems" },
   { value: "1K+", label: "Open-source MCP downloads" },
   { value: "<15 min", label: "Deployments reduced from 50+ minutes" },
   { value: "$5K/mo", label: "AWS spend reduction" },
 ];
 
 export const journey = [
-  "Over the last 8+ years, I've built and maintained production-grade systems for fast-growing startups - from designing payroll infra that processed ₹1B+ in transactions to migrating entire infrastructure to AWS, and most recently shipping production LLM and MCP infrastructure.",
+  "Over the last 9+ years, I've built and maintained production-grade systems for fast-growing startups - from designing payroll infra that processed ₹1B+ in transactions to migrating entire infrastructure to AWS, and most recently shipping production LLM and MCP infrastructure.",
   "I care about cost efficiency, developer experience, and real-world reliability. I pick up new tools quickly and constantly look for ways to improve systems, reduce costs, and boost team velocity.",
 ];
 
@@ -143,39 +143,22 @@ export interface ExperienceEntry {
 export const experiences: ExperienceEntry[] = [
   {
     company: "Stealth Startup",
-    role: "Senior DevOps | Platform | AI Automation Engineer",
+    role: "Senior DevOps | Platform | SRE | AI Automation Engineer",
     location: "Remote",
-    period: "July 2025 - Present",
+    period: "September 2024 - March 2026",
     summary:
-      "Own platform, backend performance, infrastructure, AI automation, and internal CRM work across cloud, data, and production systems.",
+      "Owned cloud infrastructure, CI/CD, backend performance, reliability, security, data services, and internal AI automation.",
     highlights: [
-      "Converted manually-created production, staging, and demo infrastructure into Terraform and moved production from us-east-1 to us-west-2 with minimal downtime - environment parity, repeatable rebuilds, and lower region risk.",
-      "Built reusable GitHub Actions workflows and deployment pipelines for backend and microservices so every environment followed the same steps and checks.",
-      "Cut AWS spend by about $5,000/month by right-sizing compute, fixing autoscaling thresholds, trimming egress and storage, and removing orphaned resources.",
-      "Reduced Docker image size by about 70%, speeding up deployments and ECS task boot times during autoscaling traffic spikes.",
-      "Improved backend performance with a read replica, read/write traffic split, async FastAPI rewrites, and N+1 query fixes - API latency from ~500 ms to under 100 ms and slow endpoints from 10+ seconds to under 4 seconds.",
-      "Added Redis for auth-token handling, rate limiting, and caching, and built background workers processing 30,000+ CSV rows per batch without slowing live traffic.",
-      "Led security hardening toward SOC2 readiness - least-privilege IAM, secrets handling, audit logs and alerts, gitleaks, critical-severity vulnerability reports, and verified backup/restore paths.",
-      "Shipped AWS platform services with Terraform - analytics microservice on Lambda + RDS, self-hosted Qdrant, and self-hosted Dagster + Streamlit on ECS with EFS, S3, RDS, and Cognito.",
-      "Own an internal CRM end-to-end (frontend, backend, data, infra), syncing with the product database and pulling email, Granola notes, OpenPhone calls, Zoom meetings, calendar data, and PostHog session replay for full per-account context - plus voice-note capture, Deepgram/AssemblyAI transcripts, OpenAI enhancement, partner/referral workflows, brand-overlap views, SLA-aware lead and deal flows, and next-best-action prompts.",
-      "Built an internal RAG on Amazon Bedrock Knowledge Base + OpenSearch Serverless, ingesting Zoom recordings, OpenPhone transcripts, and emails from multiple mailboxes (chunked and indexed with metadata), then deployed an MCP layer for Claude Desktop and ChatGPT (streamable HTTP, Auth0 OAuth) plus a second internal MCP for Analytics / Production PostgreSQL with native SSH tunneling and OAuth.",
-      "Built internal automations with n8n, Zapier, and Relay.app - email-to-Slack summaries, Slack-to-Notion task creation, CI/CD failure alerts, a look-back email responder, and Zoom webhooks that store recordings in S3 and generate enhanced meeting notes - and handle monthly on-call rotation and day-to-day issue response.",
-    ],
-  },
-  {
-    company: "Stealth Startup",
-    role: "Senior DevOps | Platform | SRE Engineer",
-    location: "Remote",
-    period: "September 2024 - January 2025",
-    summary:
-      "Built reusable infrastructure modules, cloud-native delivery, monitoring, analytics services, and market-expansion automation.",
-    highlights: [
-      "Built and published 5+ reusable Terraform modules for ECS, ECR, RDS, VPC, and ElastiCache to a private registry - extended the RDS module to support separate read/write instance classes, non-Postgres engines, and optional PostGIS so new environments could be provisioned consistently.",
-      "Moved frontend hosting from Vercel to S3 + CloudFront and deployed backend microservices on ECS Fargate with Docker and GitHub Actions, improving delivery and reducing intermittent failures.",
-      "Built FastAPI services for analytics, third-party data ingestion, and business intelligence so internal reporting and data workflows were no longer stuck in manual steps.",
-      "Wrote Python scripts for scraping, enrichment, and pre-population workflows using Clay, ChatGPT, and Gemini to accelerate U.S. market expansion.",
-      "Added Datadog for full-stack monitoring and built Metabase dashboards for KPI visibility, giving product and ops a clearer read on system health and business activity.",
-      "Created Terraform modules for Datadog monitors, SLOs, and synthetic checks, and wired alerting into CI/CD with SLOs tied to SLIs like uptime and latency.",
+      "Converted manually provisioned production, staging, and demo AWS infrastructure to Terraform, moved production from us-east-1 to us-west-2 with minimal downtime, and published 5+ reusable modules for ECS, ECR, RDS, VPC, and ElastiCache to a private registry, including RDS support for separate read/write instance classes, non-Postgres engines, and optional PostGIS.",
+      "Cut AWS spend by approximately $5,000/month by right-sizing compute, improving autoscaling, reducing network and storage usage, and removing unused resources.",
+      "Cut typical API latency from approximately 500 ms to under 100 ms and 10+ second endpoints to under 4 seconds using an RDS read replica, read/write splitting, async FastAPI rewrites, and N+1 query fixes; added Redis for auth-token handling, rate limiting, and caching.",
+      "Built reusable GitHub Actions for backend and microservice deployments, moved frontend hosting from Vercel to S3 + CloudFront, deployed Dockerized services on ECS Fargate, and reduced Docker image size by approximately 70%, reducing intermittent failures and speeding deployments and ECS task startup during autoscaling.",
+      "Added full-stack Datadog monitoring, Metabase KPI dashboards, and Terraform modules for monitors, SLOs, and synthetic checks tied to uptime and latency SLIs; wired alerts into CI/CD and handled monthly on-call rotations and day-to-day incidents.",
+      "Led security hardening toward SOC 2 readiness with least-privilege IAM, stronger secrets handling, audit logs and alerts, Gitleaks, critical-severity vulnerability reporting, and verified backup and recovery paths.",
+      "Built FastAPI analytics, third-party data ingestion, and business intelligence services, and shipped Terraform-managed AWS services including Lambda + RDS analytics, self-hosted Qdrant, and self-hosted Dagster + Streamlit on ECS with EFS, S3, RDS, and Cognito.",
+      "Owned an internal CRM end to end across frontend, backend, data, and infrastructure, syncing product data with email, Granola notes, OpenPhone calls, Zoom meetings, calendar data, and PostHog session replays; added voice-note capture, Deepgram and AssemblyAI transcription, OpenAI enhancement, partner and referral workflows, brand-overlap views, SLA-aware lead and deal tracking, and next-best-action prompts.",
+      "Built internal RAG with Amazon Bedrock Knowledge Bases and OpenSearch Serverless, chunking and indexing Zoom recordings, OpenPhone transcripts, and emails from multiple mailboxes with metadata; exposed it to Claude Desktop and ChatGPT through an MCP layer using streamable HTTP and Auth0 OAuth, and built a second OAuth-secured MCP for analytics and production PostgreSQL with native SSH tunneling.",
+      "Built U.S. market expansion and operations automations with Python, Clay, ChatGPT, Gemini, n8n, Zapier, and Relay.app for scraping, enrichment, prospect pre-population, email-to-Slack summaries, Slack-to-Notion tasks, CI/CD failure alerts, a look-back email responder, and Zoom webhooks that stored recordings in S3 and generated enhanced meeting notes.",
     ],
   },
   {

@@ -56,6 +56,19 @@ const SocialLinks = ({ className }: { className?: string }) => (
   </div>
 );
 
+const ThemeToggle = ({ darkMode, toggleDarkMode }: HeaderProps) => (
+  <Button
+    type="button"
+    variant="outline"
+    size="icon"
+    className="h-9 w-9 bg-background/70"
+    onClick={toggleDarkMode}
+    aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+  >
+    {darkMode ? <Sun /> : <Moon />}
+  </Button>
+);
+
 const isScrollAtPageEnd = () =>
   window.innerHeight + window.scrollY >=
   document.documentElement.scrollHeight - 80;
@@ -82,7 +95,7 @@ const getActiveSectionId = () =>
 
 const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("about");
+  const [activeSection, setActiveSection] = useState("");
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -93,7 +106,7 @@ const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
       setScrolled(window.scrollY > 16);
 
       const nextActiveSection = getActiveSectionId();
-      if (nextActiveSection) setActiveSection(nextActiveSection);
+      setActiveSection(nextActiveSection ?? "");
     };
 
     const onScroll = () => {
@@ -120,19 +133,6 @@ const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
     setIsMenuOpen(false);
   };
 
-  const ThemeToggle = () => (
-    <Button
-      type="button"
-      variant="outline"
-      size="icon"
-      className="h-9 w-9 bg-background/70"
-      onClick={toggleDarkMode}
-      aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-    >
-      {darkMode ? <Sun /> : <Moon />}
-    </Button>
-  );
-
   return (
     <motion.header
       initial={{ y: -18, opacity: 0 }}
@@ -156,7 +156,7 @@ const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
         >
           <span className="text-muted-foreground">(</span>
           <span>zlash</span>
-          <span className="text-primary">.xyz</span>
+          <span className="text-primary">.space</span>
           <span className="text-muted-foreground">)</span>
         </button>
 
@@ -189,11 +189,11 @@ const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
 
         <div className="hidden items-center gap-1 lg:flex">
           <SocialLinks className="flex items-center gap-1" />
-          <ThemeToggle />
+          <ThemeToggle darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
-          <ThemeToggle />
+          <ThemeToggle darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
           <Button
             type="button"
             variant="outline"

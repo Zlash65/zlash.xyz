@@ -1,4 +1,10 @@
-import { getTechColor, getTechIcon, getTechSvgPath } from "../lib/techIcons";
+import type { CSSProperties } from "react";
+import {
+  getTechColor,
+  getTechDarkColor,
+  getTechIcon,
+  getTechSvgPath,
+} from "../lib/techIcons";
 import { cn } from "../lib/utils";
 
 interface TechBadgeProps {
@@ -8,6 +14,7 @@ interface TechBadgeProps {
 
 interface TechBadgeIconProps extends TechBadgeProps {
   color: string;
+  darkColor: string;
   svgPath: string | null;
   Icon: ReturnType<typeof getTechIcon>;
 }
@@ -19,13 +26,27 @@ const TechBadgeIcon = ({
   name,
   compact = false,
   color,
+  darkColor,
   svgPath,
   Icon,
 }: TechBadgeIconProps) => {
   const sizeClass = iconSizeClass(compact);
 
   if (Icon) {
-    return <Icon className={sizeClass} style={{ color }} />;
+    return (
+      <Icon
+        className={cn(
+          sizeClass,
+          "text-[var(--tech-icon-color)] dark:text-[var(--tech-icon-dark-color)]",
+        )}
+        style={
+          {
+            "--tech-icon-color": color,
+            "--tech-icon-dark-color": darkColor,
+          } as CSSProperties
+        }
+      />
+    );
   }
 
   if (svgPath) {
@@ -52,6 +73,7 @@ const TechBadge = ({ name, compact = false }: TechBadgeProps) => {
   const Icon = getTechIcon(name);
   const svgPath = getTechSvgPath(name);
   const color = getTechColor(name);
+  const darkColor = getTechDarkColor(name);
 
   return (
     <span
@@ -64,6 +86,7 @@ const TechBadge = ({ name, compact = false }: TechBadgeProps) => {
         name={name}
         compact={compact}
         color={color}
+        darkColor={darkColor}
         svgPath={svgPath}
         Icon={Icon}
       />

@@ -1,9 +1,10 @@
+import { useState } from "react";
 import { ExternalLink, Github, Play } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { Project } from "../lib/types";
-import { getThumbnail } from "../lib/utils";
+import { getProjectCardThumbnail, PROJECT_PLACEHOLDER } from "../lib/utils";
 
 interface ProjectCardProps {
   project: Project;
@@ -16,6 +17,9 @@ const ACTION_LABELS: Partial<Record<Project["mediaType"], string>> = {
   video: "Watch",
   code: "Code",
 };
+
+const PROJECT_CARD_IMAGE_SIZES =
+  "(min-width: 1280px) 400px, (min-width: 768px) calc(50vw - 3rem), calc(100vw - 2rem)";
 
 const actionLabel = (project: Project) =>
   ACTION_LABELS[project.mediaType] ?? "View";
@@ -61,22 +65,36 @@ const ProjectLinks = ({ project }: { project: Project }) => (
 );
 
 const ProjectCard = ({ project, onClick }: ProjectCardProps) => {
-  const thumbnail = getThumbnail(project);
+  const [thumbnailFailed, setThumbnailFailed] = useState(false);
+  const thumbnail = thumbnailFailed
+    ? { src: PROJECT_PLACEHOLDER }
+    : getProjectCardThumbnail(project);
 
   return (
     <Card className="glass-card group relative h-full overflow-hidden transition-colors duration-200 hover:border-primary/35 motion-reduce:transition-none">
       <CardContent className="flex h-full flex-col p-0">
         <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-          <img
-            src={thumbnail}
-            alt={project.title}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-            onError={(event) => {
-              event.currentTarget.onerror = null;
-              event.currentTarget.src = "/assets/images/placeholder.png";
-            }}
-          />
+          <picture className="block h-full w-full">
+            {thumbnail.avifSrcSet && (
+              <source
+                type="image/avif"
+                srcSet={thumbnail.avifSrcSet}
+                sizes={PROJECT_CARD_IMAGE_SIZES}
+              />
+            )}
+            <img
+              src={thumbnail.src}
+              alt={project.title}
+              width="1200"
+              height="750"
+              loading="lazy"
+              decoding="async"
+              className="block h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              onError={
+                thumbnailFailed ? undefined : () => setThumbnailFailed(true)
+              }
+            />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent opacity-80" />
           <div className="absolute left-3 top-3">
             <Badge variant="muted" className="bg-background/85 backdrop-blur">

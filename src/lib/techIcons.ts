@@ -3,11 +3,14 @@ import {
   SiFastapi,
   SiDjango,
   SiFlask,
+  SiFrappe,
   SiNodedotjs,
   SiExpress,
+  SiAuth0,
   SiTypescript,
   SiJavascript,
   SiReact,
+  SiShadcnui,
   SiNextdotjs,
   SiVuedotjs,
   SiVite,
@@ -18,6 +21,7 @@ import {
   SiCss3,
   SiGraphql,
   SiPostgresql,
+  SiMysql,
   SiRedis,
   SiRabbitmq,
   SiMongodb,
@@ -30,23 +34,32 @@ import {
   SiDocker,
   SiKubernetes,
   SiAmazonwebservices,
+  SiGooglecloud,
   SiNginx,
   SiGit,
   SiGithubactions,
   SiJenkins,
   SiDatadog,
+  SiAmazoncloudwatch,
+  SiKibana,
+  SiMetabase,
   SiGrafana,
   SiPrometheus,
+  SiPosthog,
   SiOpenai,
   SiLangchain,
   SiStreamlit,
   SiN8N,
   SiZapier,
+  SiNotion,
   SiAndroidstudio,
   SiXcode,
+  SiBitrise,
   SiJira,
   SiConfluence,
+  SiRetool,
 } from "react-icons/si";
+import { TbBrandOauth } from "react-icons/tb";
 import { IconType } from "react-icons";
 
 const techIconComponents: Record<string, IconType> = {
@@ -55,13 +68,17 @@ const techIconComponents: Record<string, IconType> = {
   FastAPI: SiFastapi,
   Django: SiDjango,
   Flask: SiFlask,
+  Frappe: SiFrappe,
   "Node.js": SiNodedotjs,
   "Express.js": SiExpress,
+  Auth0: SiAuth0,
+  OAuth: TbBrandOauth,
 
   // Frontend & UI
   TypeScript: SiTypescript,
   JavaScript: SiJavascript,
   React: SiReact,
+  Shadcn: SiShadcnui,
   "Next.js": SiNextdotjs,
   "Vue.js": SiVuedotjs,
   Vite: SiVite,
@@ -74,6 +91,7 @@ const techIconComponents: Record<string, IconType> = {
 
   // Databases & Message Queues
   PostgreSQL: SiPostgresql,
+  MySQL: SiMysql,
   Redis: SiRedis,
   RabbitMQ: SiRabbitmq,
   MongoDB: SiMongodb,
@@ -88,6 +106,7 @@ const techIconComponents: Record<string, IconType> = {
   Docker: SiDocker,
   Kubernetes: SiKubernetes,
   AWS: SiAmazonwebservices,
+  GCP: SiGooglecloud,
   nginx: SiNginx,
   Git: SiGit,
   "GitHub Actions": SiGithubactions,
@@ -95,8 +114,12 @@ const techIconComponents: Record<string, IconType> = {
 
   // Monitoring & Analytics
   Datadog: SiDatadog,
+  CloudWatch: SiAmazoncloudwatch,
+  Kibana: SiKibana,
+  Metabase: SiMetabase,
   Grafana: SiGrafana,
   Prometheus: SiPrometheus,
+  PostHog: SiPosthog,
 
   // AI & ML
   OpenAI: SiOpenai,
@@ -106,12 +129,15 @@ const techIconComponents: Record<string, IconType> = {
   // Workflow Automation
   N8N: SiN8N,
   Zapier: SiZapier,
+  Notion: SiNotion,
 
   // Development Tools
   "Android Studio": SiAndroidstudio,
   Xcode: SiXcode,
+  Bitrise: SiBitrise,
   Jira: SiJira,
   Confluence: SiConfluence,
+  Retool: SiRetool,
 };
 
 const techIconSvgPaths: Record<string, string> = {
@@ -147,11 +173,14 @@ const techBrandColors: Record<string, string> = {
   Frappe: "#0089FF",
   "Node.js": "#339933",
   "Express.js": "#000000",
+  Auth0: "#EB5424",
+  OAuth: "#000000",
 
   // Frontend & UI
   TypeScript: "#3178C6",
   JavaScript: "#F7DF1E",
   React: "#61DAFB",
+  Shadcn: "#000000",
   "Next.js": "#000000",
   "Vue.js": "#4FC08D",
   Vite: "#646CFF",
@@ -164,6 +193,7 @@ const techBrandColors: Record<string, string> = {
 
   // Databases & Message Queues
   PostgreSQL: "#336791",
+  MySQL: "#4479A1",
   Redis: "#DC382D",
   RabbitMQ: "#FF6600",
   MongoDB: "#47A248",
@@ -178,6 +208,7 @@ const techBrandColors: Record<string, string> = {
   Docker: "#2496ED",
   Kubernetes: "#326CE5",
   AWS: "#FF9900",
+  GCP: "#4285F4",
   "AWS ECS": "#FF9900",
   "AWS Lambda": "#FF9900",
   "AWS Cognito": "#DD344C",
@@ -191,6 +222,7 @@ const techBrandColors: Record<string, string> = {
 
   // Monitoring & Analytics
   Datadog: "#632CA6",
+  CloudWatch: "#FF4F8B",
   Metabase: "#509EE3",
   Grafana: "#F46800",
   Kibana: "#E8488B",
@@ -218,6 +250,7 @@ const techBrandColors: Record<string, string> = {
   // Workflow Automation
   N8N: "#EA4B71",
   Zapier: "#FF4A00",
+  Notion: "#000000",
   "Relay.app": "#5B47FB",
 
   // Development Tools
@@ -230,6 +263,25 @@ const techBrandColors: Record<string, string> = {
   Retool: "#0086FF",
 };
 
+const darkModeContrastFallbackTechs = new Set([
+  "Express.js",
+  "OAuth",
+  "Notion",
+  "Next.js",
+  "Shadcn",
+  "Django",
+  "Confluence",
+  "MariaDB",
+  "LangChain",
+  "SQLite",
+  "OpenAI",
+  "Datadog",
+  "Bitrise",
+  "Jira",
+]);
+
+const darkModeContrastFallback = "#6B7280";
+
 export const getTechIcon = (tech: string): IconType | null => {
   return techIconComponents[tech] || null;
 };
@@ -240,4 +292,10 @@ export const getTechSvgPath = (tech: string): string | null => {
 
 export const getTechColor = (tech: string): string => {
   return techBrandColors[tech] || "#6B7280";
+};
+
+export const getTechDarkColor = (tech: string): string => {
+  return darkModeContrastFallbackTechs.has(tech)
+    ? darkModeContrastFallback
+    : getTechColor(tech);
 };

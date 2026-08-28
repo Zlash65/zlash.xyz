@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827" />
+      <stop offset="1" stop-color="#09090b" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".3" />
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".045" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#background)" />
+  <rect width="1200" height="750" fill="url(#grid)" />
+  <rect width="1200" height="750" fill="url(#glow)" />
+  <g fill="none" stroke="#a78bfa" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="466" y="251" width="268" height="196" rx="28" opacity=".78" />
+    <path d="m502 408 67-70 51 51 37-38 41 42" opacity=".9" />
+    <circle cx="665" cy="306" r="18" fill="#a78bfa" stroke="none" />
+  </g>
+</svg>

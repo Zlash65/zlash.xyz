@@ -2,6 +2,10 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { Project, type MediaType } from "./types";
 
+export const PROJECT_PLACEHOLDER = "/assets/images/placeholder.svg";
+
+const PROJECT_CARD_IMAGE_ROOT = "/assets/images/project-cards";
+
 export const cn = (...inputs: ClassValue[]) => {
   return twMerge(clsx(inputs));
 };
@@ -23,7 +27,19 @@ const getGeneratedThumbnail = (p: Project): string | null =>
 
 export const getThumbnail = (p: Project): string => {
   if (p.thumbnail) return p.thumbnail;
-  return getGeneratedThumbnail(p) ?? "/assets/images/placeholder.png";
+  return getGeneratedThumbnail(p) ?? PROJECT_PLACEHOLDER;
+};
+
+export const getProjectCardThumbnail = (p: Project) => {
+  if (!p.cardThumbnail) {
+    return { src: getThumbnail(p) };
+  }
+
+  const base = `${PROJECT_CARD_IMAGE_ROOT}/${p.cardThumbnail}`;
+  return {
+    src: `${base}-1200.png`,
+    avifSrcSet: `${base}-640.avif 640w, ${base}-1200.avif 1200w`,
+  };
 };
 
 export const scrollToSection = (id: string) => {
