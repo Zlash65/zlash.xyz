@@ -47,9 +47,9 @@ export const profile = {
     name: "Reyndex",
     href: "https://www.reyndex.com",
   },
-  secondaryTitle: "Senior Backend & Platform Engineer",
+  secondaryTitle: "Senior Platform / Backend / DevOps Engineer",
   summary:
-    "I've spent 9+ years working across platform, backend, and full-stack engineering, with hands-on experience in cloud infra, DevOps, SRE, CI/CD, and production AI automation. I also founded Reyndex, a candidate email index I'm building for small startup teams and independent recruiters.",
+    "I've spent 9+ years working across platform, backend, DevOps, full-stack, and product engineering, with hands-on experience in cloud infrastructure, SRE, CI/CD, and production AI automation. I also founded Reyndex, a candidate email index I'm building for small startup teams and independent recruiters.",
   location: "Toronto, ON",
   availability: "Open to work",
   email: "zarrar65@gmail.com",
@@ -64,7 +64,7 @@ export const heroMetrics = [
 ];
 
 export const journey = [
-  "For the past 9+ years, I've worked as a platform, backend, and full-stack engineer. I've built APIs, infrastructure, deployment systems, and the parts that keep products reliable as they grow. That work has included building a payroll wallet that handled ₹1B+ in payments, moving 20+ services across clouds and regions, improving performance and deployment times, and reducing cloud costs.",
+  "For the past 9+ years, I've worked across platform, backend, DevOps, full-stack, and product engineering. I've built APIs, infrastructure, deployment systems, and the parts that keep products reliable as they grow. That work has included building a payroll wallet that handled ₹1B+ in payments, moving 20+ services across clouds and regions, improving performance and deployment times, and reducing cloud costs.",
   "A lot of what I know has come from solving real problems alongside different teams: scaling systems, dealing with production issues, moving services, reducing costs, and improving how software gets shipped. Each role has taught me something different about trade-offs, ownership, and what reliable systems look like in practice.",
   "I've carried those lessons into Reyndex. Building it from the ground up has let me apply what I learned about backend systems, infrastructure, reliability, and product engineering, while also giving me experience with subscription models, Stripe, data sourcing, and the day-to-day work involved in running a SaaS product.",
 ];
