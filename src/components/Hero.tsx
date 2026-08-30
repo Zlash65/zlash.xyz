@@ -80,8 +80,20 @@ const Hero = () => {
                     {profile.name}
                   </h1>
                   <h2 className="max-w-3xl text-2xl font-semibold leading-tight text-primary sm:text-3xl">
-                    {profile.title}
+                    {profile.titlePrefix}{" "}
+                    <a
+                      href={profile.company.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${profile.company.name} (opens in a new tab)`}
+                      className="rounded-sm underline decoration-primary/50 decoration-2 underline-offset-4 transition-colors duration-200 hover:text-primary/80 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
+                    >
+                      {profile.company.name}
+                    </a>
                   </h2>
+                  <p className="text-lg font-medium leading-snug text-primary sm:text-xl">
+                    {profile.secondaryTitle}
+                  </p>
                 </div>
 
                 <p className="max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
@@ -93,8 +105,8 @@ const Hero = () => {
                 variants={itemVariants}
                 className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
               >
-                <Button size="lg" onClick={() => scrollToSection("projects")}>
-                  View projects
+                <Button size="lg" onClick={() => scrollToSection("experience")}>
+                  View experience
                   <ArrowRight />
                 </Button>
                 <Button

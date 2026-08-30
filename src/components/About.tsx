@@ -24,14 +24,43 @@ const About = () => {
           </Card>
 
           <Card className="glass-card">
-            <CardContent className="flex h-full flex-col p-5 sm:p-6">
+            <CardContent className="p-5 sm:p-6">
               <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
-                Outside of Work
+                Key Achievements
               </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                When I'm not coding, I'm usually:
-              </p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-3 space-y-3">
+                {keyAchievements.map((item) => (
+                  <li
+                    key={item.title}
+                    className="flex gap-2.5 text-sm leading-6 text-muted-foreground"
+                  >
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                    <p className="min-w-0">
+                      <span className="font-semibold text-foreground">
+                        {item.title}:
+                      </span>{" "}
+                      {item.description}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+
+        <Card className="glass-card">
+          <CardContent className="p-5 sm:p-6">
+            <div className="grid gap-4 xl:grid-cols-[13rem_minmax(0,1fr)] xl:items-center">
+              <div>
+                <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
+                  Outside of Work
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  When I'm not coding, I'm usually:
+                </p>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {outsideOfWork.map((hobby) => (
                   <div
                     key={hobby.title}
@@ -53,31 +82,7 @@ const About = () => {
                   </div>
                 ))}
               </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        <Card className="glass-card">
-          <CardContent className="p-5 sm:p-6">
-            <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
-              Key Achievements
-            </h3>
-            <ul className="mt-3 space-y-2.5">
-              {keyAchievements.map((item) => (
-                <li
-                  key={item.title}
-                  className="flex gap-2.5 text-sm leading-6 text-muted-foreground"
-                >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  <span>
-                    <span className="font-semibold text-foreground">
-                      {item.title}:
-                    </span>{" "}
-                    {item.description}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            </div>
           </CardContent>
         </Card>
       </div>

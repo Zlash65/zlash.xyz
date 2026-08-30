@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
+import { Mail, MapPin, type LucideIcon } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
@@ -64,33 +64,36 @@ const ContactTile = ({
 
 const SocialLinks = () => (
   <div className="flex flex-wrap justify-center gap-2 border-t border-border/70 pt-4">
-    {profile.links.map((link) => {
-      const Icon = socialIconFor[link.kind as SocialKind];
+    {profile.links
+      .filter((link) => link.kind !== "linkedin")
+      .map((link) => {
+        const Icon = socialIconFor[link.kind as SocialKind];
 
-      return (
-        <Button
-          key={link.label}
-          asChild
-          size="icon"
-          variant="outline"
-          className="size-9 rounded-md bg-background/70"
-        >
-          <a
-            aria-label={`${link.label} (opens in a new tab)`}
-            href={link.href}
-            rel="noopener noreferrer"
-            target="_blank"
-            title={link.label}
+        return (
+          <Button
+            key={link.label}
+            asChild
+            size="icon"
+            variant="outline"
+            className="size-9 rounded-md bg-background/70"
           >
-            <Icon />
-          </a>
-        </Button>
-      );
-    })}
+            <a
+              aria-label={`${link.label} (opens in a new tab)`}
+              href={link.href}
+              rel="noopener noreferrer"
+              target="_blank"
+              title={link.label}
+            >
+              <Icon />
+            </a>
+          </Button>
+        );
+      })}
   </div>
 );
 
 const Contact = () => {
+  const linkedin = profile.links.find((link) => link.kind === "linkedin");
   const tiles: ContactItem[] = [
     { icon: MapPin, label: "Location", value: profile.location },
     {
@@ -99,12 +102,19 @@ const Contact = () => {
       value: profile.email,
       href: `mailto:${profile.email}`,
     },
-    ...profile.phones.map((phone) => ({
-      icon: Phone,
-      label: "Phone",
-      value: phone,
-      href: `tel:${phone.replace(/[^\d+]/g, "")}`,
-    })),
+    ...(linkedin
+      ? [
+          {
+            icon: socialIconFor.linkedin,
+            label: linkedin.label,
+            value: linkedin.href
+              .replace(/^https?:\/\/(?:www\.)?/, "")
+              .replace(/\/$/, ""),
+            href: linkedin.href,
+            external: true,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -113,7 +123,7 @@ const Contact = () => {
 
       <Card className="glass-card overflow-hidden">
         <CardContent className="space-y-4 p-4 sm:p-5 lg:p-6">
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-3 md:grid-cols-3">
             {tiles.map((tile) => (
               <ContactTile key={`${tile.label}-${tile.value}`} {...tile} />
             ))}

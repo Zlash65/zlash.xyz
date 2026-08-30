@@ -42,26 +42,31 @@ const links: ReadonlyArray<ProfileLink> = [
 
 export const profile = {
   name: "Zarrar Shaikh",
-  title: "Senior Platform / DevOps / SRE Engineer",
+  titlePrefix: "Founder of",
+  company: {
+    name: "Reyndex",
+    href: "https://www.reyndex.com",
+  },
+  secondaryTitle: "Senior Backend & Platform Engineer",
   summary:
-    "9+ years building and scaling cloud infrastructure, CI/CD, backend systems, production automation, and AI infrastructure for startups across healthcare, fintech, and SaaS.",
+    "I've spent 9+ years working across platform, backend, and full-stack engineering, with hands-on experience in cloud infra, DevOps, SRE, CI/CD, and production AI automation. I also founded Reyndex, a candidate email index I'm building for small startup teams and independent recruiters.",
   location: "Toronto, ON",
   availability: "Open to work",
   email: "zarrar65@gmail.com",
-  phones: ["+1 647-526-2462", "+91 798-466-8662"],
   links,
 };
 
 export const heroMetrics = [
-  { value: "9+", label: "Years shipping production systems" },
-  { value: "1K+", label: "Open-source MCP downloads" },
-  { value: "<15 min", label: "Deployments reduced from 50+ minutes" },
-  { value: "$5K/mo", label: "AWS spend reduction" },
+  { value: "9+", label: "Years building production systems" },
+  { value: "5K+", label: "MCP downloads across npm and PyPI" },
+  { value: "50+ → <15 min", label: "CI/CD deployment time" },
+  { value: "$75K+/yr", label: "Infrastructure savings across roles" },
 ];
 
 export const journey = [
-  "Over the last 9+ years, I've built and maintained production-grade systems for fast-growing startups - from designing payroll infra that processed ₹1B+ in transactions to migrating entire infrastructure to AWS, and most recently shipping production LLM and MCP infrastructure.",
-  "I care about cost efficiency, developer experience, and real-world reliability. I pick up new tools quickly and constantly look for ways to improve systems, reduce costs, and boost team velocity.",
+  "For the past 9+ years, I've worked as a platform, backend, and full-stack engineer. I've built APIs, infrastructure, deployment systems, and the parts that keep products reliable as they grow. That work has included building a payroll wallet that handled ₹1B+ in payments, moving 20+ services across clouds and regions, improving performance and deployment times, and reducing cloud costs.",
+  "A lot of what I know has come from solving real problems alongside different teams: scaling systems, dealing with production issues, moving services, reducing costs, and improving how software gets shipped. Each role has taught me something different about trade-offs, ownership, and what reliable systems look like in practice.",
+  "I've carried those lessons into Reyndex. Building it from the ground up has let me apply what I learned about backend systems, infrastructure, reliability, and product engineering, while also giving me experience with subscription models, Stripe, data sourcing, and the day-to-day work involved in running a SaaS product.",
 ];
 
 interface Achievement {
@@ -71,34 +76,34 @@ interface Achievement {
 
 export const keyAchievements: ReadonlyArray<Achievement> = [
   {
-    title: "YC unicorn infrastructure",
+    title: "Heroku → AWS migration",
     description:
-      "Led the Heroku-to-AWS migration at Clipboard Health (YC W17 unicorn) as the first DevOps hire - Terraform foundation across 20+ services.",
+      "Led Clipboard Health's (YC W17) migration as its first DevOps hire, building Terraform foundations for 20+ services.",
   },
   {
-    title: "₹1B+ transactions",
+    title: "₹1B+ payment volume",
     description:
-      "Built Django payroll and ICICI-powered virtual-banking infrastructure at Kredily that processed over 1 billion INR.",
+      "Built Kredily's Django payroll wallet with ICICI virtual accounts, instant payouts, and auditable reconciliation.",
   },
   {
-    title: "Performance optimization",
+    title: "Faster APIs and deployments",
     description:
-      "Cut ECS deploys from 50+ to <15 minutes and API latency from ~500 to <100 ms with read replicas and async FastAPI.",
+      "Cut ECS deployments from 50+ to under 15 minutes and API latency from ~500 to under 100 ms using read replicas and async FastAPI.",
   },
   {
-    title: "Cost optimization",
+    title: "$75K+/year saved",
     description:
-      "Saved $75K+/year across roles - $5K/mo at Stealth Startup and $2K → <$500 of Terraform-managed infra at Clipboard Health.",
+      "Saved $5K/month at a stealth startup and cut Clipboard Health infrastructure costs from $2K to under $500/month.",
   },
   {
-    title: "Production AI platform",
+    title: "Production RAG and MCP",
     description:
-      "Built Stealth Startup's internal RAG on Bedrock Knowledge Base + OpenSearch Serverless, ingesting Zoom, OpenPhone, and email data and exposing it via MCP with Auth0 + streamable HTTP for Claude/ChatGPT access.",
+      "Built a Bedrock and OpenSearch RAG platform that connected Zoom, OpenPhone, and email data to Claude and ChatGPT through Auth0-protected MCP.",
   },
   {
-    title: "Open-source MCP servers",
+    title: "5K+ MCP downloads",
     description:
-      "Published PostgreSQL SSH MCP on npm and Bedrock KB MCP on PyPI - 1K+ combined downloads, full Auth0 + Streamable HTTP guides.",
+      "Published PostgreSQL SSH and Bedrock Knowledge Base MCP servers on npm and PyPI.",
   },
 ];
 
@@ -111,28 +116,30 @@ interface Hobby {
 export const outsideOfWork: ReadonlyArray<Hobby> = [
   {
     title: "Gaming",
-    description: "Valorant & Elder Scrolls Online",
+    description: "Valorant & ESO",
     icon: Gamepad2,
   },
   {
     title: "Watching",
-    description: "Anime, K-dramas, sci-fi & superhero",
+    description: "Anime, K-dramas, sci-fi",
     icon: Tv,
   },
   {
     title: "Reading",
-    description: "Manga, manhwa & light novels",
+    description: "Manga, manhwa, webtoons",
     icon: BookOpen,
   },
   {
     title: "Traveling",
-    description: "Exploring new places with my wife",
+    description: "Exploring new places",
     icon: Plane,
   },
 ];
 
 export interface ExperienceEntry {
   company: string;
+  website?: string;
+  logoSrc?: string;
   role: string;
   location: string;
   period: string;
@@ -142,6 +149,25 @@ export interface ExperienceEntry {
 
 export const experiences: ExperienceEntry[] = [
   {
+    company: "Reyndex",
+    website: "https://www.reyndex.com",
+    logoSrc: "/assets/images/reyndex-logo-tile.svg",
+    role: "Solo Founder & Engineer",
+    location: "Toronto, ON · Remote",
+    period: "March 2026 - Present",
+    summary:
+      "Building Reyndex end to end: a candidate email index for small startup teams and independent recruiters, spanning product development, backend architecture, AI workflows, billing, security, infrastructure, and operations.",
+    highlights: [
+      "Built the Next.js product and Gmail-connected candidate index, extracting structured profiles from PDF and DOCX resumes into searchable views with filters, custom columns, formulas, direct editing, and AI enrichment.",
+      "Owned product direction, UX, subscriptions, and day-to-day SaaS operations; built Stripe billing and a workspace credit ledger for allocations, usage debits, and expirations, with idempotent metering and scheduled expiry reconciliation.",
+      "Designed a multi-tenant FastAPI and PostgreSQL backend with workspace roles and permissions, integrations, rate limiting, audit records, and account and workspace lifecycle workflows.",
+      "Built durable background processing with workload-specific Celery queues on Amazon SQS, PostgreSQL transactional outboxes, idempotent handlers, retry policies, and scheduled reconciliation.",
+      "Designed AI enrichment with PostgreSQL leases, per-workspace concurrency limits, provider capacity controls, managed and BYOK routing, per-run credential handoffs protected by AWS KMS, and backend-controlled result validation.",
+      "Implemented OAuth-protected read-only MCP access for ChatGPT and Claude with scoped JWTs, permission and entitlement checks, minimized responses, and audit logs.",
+      "Defined Terraform-managed infrastructure across AWS, GCP, Railway, Upstash, Cloudflare, Firebase, and Stripe, including Amazon SQS, Cloud SQL connectivity, CI/CD, observability, and worker autoscaling.",
+    ],
+  },
+  {
     company: "Stealth Startup",
     role: "Senior DevOps | Platform | SRE | AI Automation Engineer",
     location: "Remote",
@@ -149,7 +175,7 @@ export const experiences: ExperienceEntry[] = [
     summary:
       "Owned cloud infrastructure, CI/CD, backend performance, reliability, security, data services, and internal AI automation.",
     highlights: [
-      "Converted manually provisioned production, staging, and demo AWS infrastructure to Terraform, moved production from us-east-1 to us-west-2 with minimal downtime, and published 5+ reusable modules for ECS, ECR, RDS, VPC, and ElastiCache to a private registry, including RDS support for separate read/write instance classes, non-Postgres engines, and optional PostGIS.",
+      "Converted manually provisioned production, staging, and demo AWS infrastructure to Terraform, moved production from us-east-1 to us-west-2 with minimal downtime, and published 5+ reusable modules for ECS, ECR, RDS, VPC, and ElastiCache to a private registry, including RDS support for separate read/write instance classes, non-PostgreSQL engines, and optional PostGIS.",
       "Cut AWS spend by approximately $5,000/month by right-sizing compute, improving autoscaling, reducing network and storage usage, and removing unused resources.",
       "Cut typical API latency from approximately 500 ms to under 100 ms and 10+ second endpoints to under 4 seconds using an RDS read replica, read/write splitting, async FastAPI rewrites, and N+1 query fixes; added Redis for auth-token handling, rate limiting, and caching.",
       "Built reusable GitHub Actions for backend and microservice deployments, moved frontend hosting from Vercel to S3 + CloudFront, deployed Dockerized services on ECS Fargate, and reduced Docker image size by approximately 70%, reducing intermittent failures and speeding deployments and ECS task startup during autoscaling.",
@@ -167,7 +193,7 @@ export const experiences: ExperienceEntry[] = [
     location: "Remote",
     period: "January 2021 - November 2023",
     summary:
-      "First DevOps hire, building CI/CD, AWS migration foundations, Terraform modules, mobile delivery automation, observability, and on-call support.",
+      "First DevOps hire, building CI/CD, AWS infrastructure, Terraform modules, mobile delivery automation, and observability.",
     highlights: [
       "First DevOps hire. Built an automated Jenkins + Docker testing pipeline that cut SDLC time by 50%+ and made deployments faster and less fragile during company scaling.",
       "Built a Jenkins setup that could spin up isolated but connected test environments on demand, letting multiple teams test changes in parallel without collisions.",
@@ -185,7 +211,7 @@ export const experiences: ExperienceEntry[] = [
     location: "Bangalore, India",
     period: "April 2019 - December 2020",
     summary:
-      "Built Django backend systems, payroll and wallet infrastructure, AWS deployment workflows, and self-hosted communication integrations.",
+      "Built Django backend, payroll and virtual wallet, AWS infrastructure, and self-hosted communication integrations.",
     highlights: [
       "Built and maintained a Django backend for the core HR and payroll product - login, session management, OTP auth, payroll flows, employee management, in-app chat, and video calls.",
       "Integrated ICICI Bank APIs and built a virtual wallet / banking system that processed ₹1B+ INR in a few months for in-platform disbursement and fund movement.",
@@ -201,7 +227,7 @@ export const experiences: ExperienceEntry[] = [
     location: "Bangalore, India",
     period: "February 2019 - April 2019",
     summary:
-      "Worked on chatbot intelligence, hospital integrations, serverless APIs, spellcheck improvements, and Dialogflow conversation flows.",
+      "Worked on chatbot intelligence, hospital integrations, serverless APIs, spellcheck algorithm, and Dialogflow conversation flows.",
     highlights: [
       "Created Fluttr to make bots use the webpage context a user came from and jump into more relevant healthcare conversations.",
       "Improved spellcheck handling for medical terms and poorly spelled symptoms.",
@@ -215,7 +241,7 @@ export const experiences: ExperienceEntry[] = [
     location: "Mumbai, India",
     period: "July 2017 - February 2019",
     summary:
-      "Built ERPNext and Frappe Framework features, websites, internal tools, and open-source support workflows across production modules.",
+      "Built ERPNext and Frappe Framework features, websites, internal tools, and open-source support workflows across modules.",
     highlights: [
       "Built core modules and new features for ERPNext and the Frappe Framework using Python, JavaScript, and MySQL across HR, Payroll, Inventory, and Manufacturing.",
       "Worked on customer-facing websites, internal tools, and core product flows, turning feature asks into production-ready changes for both the framework and the product.",
@@ -237,7 +263,7 @@ export const publishedPackages = [
       "https://dev.to/zlash65/postgresql-mcp-server-with-built-in-ssh-tunneling-2geb",
     description:
       "Secure PostgreSQL access with built-in SSH tunneling, streamable HTTP transport, Auth0 OAuth, and production deployment docs.",
-    proof: "500+ npm downloads",
+    proof: "2.5K+ npm downloads",
     tech: ["TypeScript", "Node.js", "PostgreSQL", "SSH", "MCP", "Auth0"],
     docs: [
       {
@@ -262,8 +288,8 @@ export const publishedPackages = [
     githubUrl: "https://github.com/Zlash65/amazon-bedrock-knowledge-base-mcp",
     description:
       "MCP server for querying Amazon Bedrock Knowledge Bases with schema discovery, metadata filtering, reranking, and deployment docs.",
-    proof: "500+ PyPI downloads",
-    tech: ["Python", "FastAPI", "AWS Bedrock", "FastMCP", "MCP", "Auth0"],
+    proof: "2.5K+ PyPI downloads",
+    tech: ["Python", "FastAPI", "Amazon Bedrock", "FastMCP", "MCP", "Auth0"],
     docs: [
       {
         label: "Server setup",
@@ -283,39 +309,62 @@ export const publishedPackages = [
 
 export const skillCategories = [
   {
+    title: "Backend / Data",
+    skills: [
+      "Python",
+      "FastAPI",
+      "Django",
+      "SQLAlchemy",
+      "Alembic",
+      "Frappe",
+      "Node.js",
+      "Express.js",
+      "Dagster",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Redis",
+      "MariaDB",
+      "DynamoDB",
+      "SQLite",
+    ],
+  },
+  {
+    title: "Platform / Reliability / Security",
+    skills: [
+      "Celery",
+      "Amazon SQS",
+      "RabbitMQ",
+      "Linux",
+      "Bash",
+      "nginx",
+      "systemd",
+      "Datadog",
+      "Amazon CloudWatch",
+      "Grafana",
+      "Kibana",
+      "Prometheus",
+      "Auth0",
+      "OAuth",
+      "Firebase",
+      "AWS KMS",
+    ],
+  },
+  {
     title: "Cloud / IaC / Delivery",
     skills: [
       "AWS",
+      "Amazon ECS",
+      "AWS Lambda",
       "GCP",
+      "Cloudflare Workers",
+      "Railway",
       "Terraform",
       "Docker",
       "Kubernetes",
       "GitHub Actions",
       "Jenkins",
       "Bitrise",
-      "Linux",
-      "Bash",
-      "nginx",
-      "systemd",
-    ],
-  },
-  {
-    title: "Backend / Platform / Data",
-    skills: [
-      "Python",
-      "FastAPI",
-      "Django",
-      "Frappe",
-      "Node.js",
-      "Express.js",
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "Redis",
-      "RabbitMQ",
-      "MariaDB",
-      "DynamoDB",
-      "SQLite",
     ],
   },
   {
@@ -323,7 +372,7 @@ export const skillCategories = [
     skills: [
       "OpenAI",
       "Anthropic",
-      "AWS Bedrock",
+      "Amazon Bedrock",
       "Hugging Face",
       "LangChain",
       "LangGraph",
@@ -331,33 +380,25 @@ export const skillCategories = [
       "Groq",
       "RAG",
       "MCP",
+      "OpenSearch",
       "Qdrant",
       "ChromaDB",
       "FAISS",
-      "Dagster",
-      "Streamlit",
-      "N8N",
-      "Zapier",
-      "Relay.app",
     ],
   },
   {
-    title: "Reliability / Security / Tools",
+    title: "SaaS Platforms / Product Tools",
     skills: [
-      "Datadog",
-      "CloudWatch",
-      "Grafana",
-      "Kibana",
-      "Prometheus",
+      "Supabase",
+      "Neon",
+      "Stripe",
       "Metabase",
       "PostHog",
-      "Auth0",
-      "OAuth",
       "Retool",
       "Clay",
-      "Notion",
-      "Jira",
-      "Confluence",
+      "Streamlit",
+      "n8n",
+      "Zapier",
     ],
   },
   {
@@ -372,7 +413,7 @@ export const skillCategories = [
       "Tailwind CSS",
       "HTML",
       "CSS",
-      "Shadcn",
+      "shadcn/ui",
     ],
   },
 ];

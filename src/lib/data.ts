@@ -40,7 +40,7 @@ export const projects: Project[] = [
     tags: [
       "MCP",
       "Python",
-      "AWS Bedrock",
+      "Amazon Bedrock",
       "FastAPI",
       "PyPI",
       "FastMCP",
@@ -144,7 +144,7 @@ export const projects: Project[] = [
     thumbnail:
       "/assets/images/project-cards/blogs-gen-ai-dockerfile-generator-1200.png",
     cardThumbnail: "blogs-gen-ai-dockerfile-generator",
-    tags: ["Gen-AI", "AWS Bedrock", "AWS Lambda", "Terraform", "LLM"],
+    tags: ["Gen-AI", "Amazon Bedrock", "AWS Lambda", "Terraform", "LLM"],
   },
   {
     title: "RAG PDFBot V3 - Fullstack",
@@ -202,7 +202,7 @@ export const projects: Project[] = [
     thumbnail:
       "/assets/images/project-cards/blogs-gen-ai-dockerfile-generator-1200.png",
     cardThumbnail: "blogs-gen-ai-dockerfile-generator",
-    tags: ["Gen-AI", "AWS Bedrock", "AWS Lambda", "Terraform", "LLM"],
+    tags: ["Gen-AI", "Amazon Bedrock", "AWS Lambda", "Terraform", "LLM"],
   },
   {
     title: "Setting up Jitsi-Meet on your Server",

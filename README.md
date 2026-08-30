@@ -1,6 +1,6 @@
-# Zarrar Shaikh - Personal Portfolio
+# Zarrar Shaikh — Personal Portfolio
 
-A responsive personal portfolio built with React 18, TypeScript, Tailwind CSS, Framer Motion, and Spline. It presents my experience, skills, contact details, and 29 projects with dark/light themes and interactive media.
+A responsive personal portfolio for Zarrar Shaikh, founder of [Reyndex](https://www.reyndex.com) and a senior backend and platform engineer. Built with React 18, TypeScript, Tailwind CSS, Framer Motion, and Spline, it covers 9+ years of experience, skills, contact details, and 29 projects with dark/light themes and interactive media.
 
 ---
 
@@ -47,7 +47,7 @@ The portfolio features a sophisticated Space/AI aesthetic with:
 4. **Projects**: Filterable catalog of 29 projects with links and inline media
 5. **Skills**: Categorized technology stack with animated skill badges
 6. **Education**: Academic background and competitive achievements
-7. **Contact**: Location, email, phone numbers, and social links
+7. **Contact**: Location, email, LinkedIn, and other social profiles
 
 ---
 
